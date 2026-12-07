@@ -291,9 +291,10 @@
     var foto = $('.capa-zoom img'), caixa = $('.capa-zoom');
     var cB = telaB.getContext('2d'), cC = telaC.getContext('2d'), cL = telaL.getContext('2d');
     var dpr = Math.min(2, window.devicePixelRatio || 1);
-    // posicoes em fracao da foto inteira (medidas com grade): chama de x .505 a .548, y .652 a .744
-    var CHAMA = { x0: 0.498, y0: 0.628, x1: 0.556, y1: 0.742 };
-    var BOCA = { x0: 0.506, x1: 0.547, y: 0.700, topo: 0.655 };
+    // posicoes em fracao da foto inteira (medidas com grade). (07/12/2026) capa nova capa-lounge.webp:
+    // chama de x .499 a .551, y .638 a .747 (a antiga, lareira.webp, era x .505-.548, y .652-.744)
+    var CHAMA = { x0: 0.492, y0: 0.614, x1: 0.558, y1: 0.748 };
+    var BOCA = { x0: 0.500, x1: 0.550, y: 0.695, topo: 0.641 };
     var W = 0, H = 0, esc = 1, ox = 0, oy = 0, iw = 1672, ih = 941;
     var cw = 0, ch = 0, sx = 0, sy = 0, sw = 0, sh = 0;
     var faiscas = [], vivo = true, ultimo = 0, proxRajada = 0, vento = 0;
@@ -305,7 +306,7 @@
     var alta = new Image(), altaOk = false;
     alta.decoding = 'async';
     alta.onload = function () { altaOk = true; mede(); };
-    alta.src = 'fotos/lareira.webp';
+    alta.src = 'fotos/capa-lounge.webp';
     function mede() {
       W = caixa.offsetWidth; H = caixa.offsetHeight; if (!W || !H || !altaOk) return;
       iw = alta.naturalWidth; ih = alta.naturalHeight;
